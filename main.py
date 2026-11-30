@@ -22,8 +22,8 @@ def main() -> None:
                 },
             )
         guild = None
-        guild_data = player_data["guild"]
-        if guild_data is not None:
+        guild_data = player_data.get("guild")
+        if guild_data:
             guild, _ = Guild.objects.get_or_create(
                 name=guild_data["name"],
                 defaults={"description": guild_data["description"]}
