@@ -6,9 +6,9 @@ from db.models import Race, Skill, Guild, Player
 
 def main() -> None:
     with open("players.json", "r", encoding="utf-8") as file:
-        players_data: list[dict[str, Any]] = json.load(file)
+        players_data: dict[str, dict[str, Any]] = json.load(file)
 
-    for player_data in players_data:
+    for nickname, player_data in players_data.items():
         race_data: dict[str, Any] = player_data["race"]
 
         race, _ = Race.objects.get_or_create(
@@ -19,7 +19,10 @@ def main() -> None:
         for skill_data in race_data.get("skills", []):
             Skill.objects.get_or_create(
                 name=skill_data["name"],
-                defaults={"bonus": skill_data["bonus"], "race": race},
+                defaults={
+                    "bonus": skill_data["bonus"],
+                    "race": race,
+                },
             )
 
         guild_data: dict[str, Any] | None = player_data.get("guild")
@@ -33,7 +36,7 @@ def main() -> None:
             )
 
         Player.objects.get_or_create(
-            nickname=player_data["nickname"],
+            nickname=nickname,
             defaults={
                 "email": player_data["email"],
                 "bio": player_data["bio"],
