@@ -6,7 +6,14 @@ from db.models import Race, Skill, Guild, Player
 
 def main() -> None:
     with open("players.json", encoding="utf-8") as file:
-        players = json.load(file)
+        data = json.load(file)
+
+    if isinstance(data, dict):
+        players = data.get("players", data)
+        if isinstance(players, dict):
+            players = players.values()
+    else:
+        players = data
 
     for player_data in players:
         race_data = player_data["race"]
@@ -19,8 +26,8 @@ def main() -> None:
         )
 
         guild_data = player_data.get("guild")
-
         guild = None
+
         if guild_data:
             guild, _ = Guild.objects.get_or_create(
                 name=guild_data["name"],
