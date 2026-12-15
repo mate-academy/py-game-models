@@ -18,3 +18,6 @@ class Skill(models.Model):
     race = models.ForeignKey(Race, on_delete=CASCADE, related_name="skills")
 
 
+class Guild(models.Model):
+    name = models.CharField(unique=True, max_length=255)
+    description = models.TextField(null=True)
