@@ -35,8 +35,6 @@ def main() -> None:
             bonus = skill["bonus"]
             _, _ = Skill.objects.get_or_create(
                 name=skill_name,
-                bonus=bonus,
-                race=race,
                 defaults={
                     "name": skill_name,
                     "bonus": bonus,
