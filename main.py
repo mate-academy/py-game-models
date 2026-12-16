@@ -9,8 +9,8 @@ def main() -> None:
         players = json.load(file)
 
     for nickname, info in players.items():
-        email = info["email"]
-        bio = info["bio"]
+        email = info.get("email")
+        bio = info.get("bio")
 
         race_record = None
         race_dict = info.get("race")
