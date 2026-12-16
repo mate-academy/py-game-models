@@ -62,6 +62,8 @@ def main() -> None:
             player_data, "race", Race
         )
 
+        Player.objects.create(**player_dict)
+
 
 
 
