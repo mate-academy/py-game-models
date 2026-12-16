@@ -10,6 +10,21 @@ def read_file(file_name: str) -> Dict:
     return data
 
 
+def get_or_create_guild_or_race(
+    player_data: dict, field: "guild" | "race", type: Guild | Race
+) -> Guild | Race:
+    object_field = None
+    if player_data[field] is not None:
+        object_field = type.objects.get_or_create(
+            name=player_data[field]["name"]
+        )[0]
+        description = player_data[field]["description"]
+        if description is not None:
+            object_field.description = description
+            object_field.save()
+    return object_field
+
+
 def main() -> None:
     players_json = read_file("players.json")
     for player_nickname, player_data in players_json.items():
@@ -19,14 +34,10 @@ def main() -> None:
             "bio": player_data["bio"]
         }
 
-        guild = None
-        if player_data["guild"] is not None:
-            guild = Guild.objects.get_or_create(name=player_data["guild"]["name"])[0]
-            description = player_data["guild"]["description"]
-            if description is not None:
-                guild.description = description
-                guild.save()
-        player_dict["guild"] = guild
+        player_dict["guild"] = get_or_create_guild_or_race(
+            player_data, "guild", Guild
+        )
+        
 
 
 
